@@ -1735,6 +1735,106 @@ const rawGalleryItems: GalleryItem[] = [
     category: "plant",
     tag: "daisies in cracked vase",
   },
+  {
+    "id": "p188",
+    "src": "/images/a-date-with-the-sunset.jpg",
+    "alt": "A Date with the Sunset",
+    "ratio": 0.9756,
+    "createtime": "2026-09-17",
+    "category": "landscape",
+    "tag": "sunset sea promenade"
+  },
+  {
+    "id": "p189",
+    "src": "/images/a-letter-from-winter.jpg",
+    "alt": "A Letter from Winter",
+    "ratio": 1.0107,
+    "createtime": "2026-11-15",
+    "category": "object",
+    "tag": "snowman winter snow"
+  },
+  {
+    "id": "p190",
+    "src": "/images/a-little-purple-poem.jpg",
+    "alt": "A Little Purple Poem",
+    "ratio": 0.9534,
+    "createtime": "2026-09-16",
+    "category": "plant",
+    "tag": "purple flowers"
+  },
+  {
+    "id": "p191",
+    "src": "/images/a-mountain-lake.jpg",
+    "alt": "A Mountain Lake",
+    "ratio": 1.038,
+    "createtime": "2026-09-19",
+    "category": "landscape",
+    "tag": "mountain lake meadow"
+  },
+  {
+    "id": "p192",
+    "src": "/images/a-taste-of-summer.jpg",
+    "alt": "A Taste of Summer",
+    "ratio": 0.9959,
+    "createtime": "2026-11-01",
+    "category": "fruit",
+    "tag": "watermelon summer water"
+  },
+  {
+    "id": "p193",
+    "src": "/images/blooming-in-sunshine.jpg",
+    "alt": "Blooming in Sunshine",
+    "ratio": 0.9469,
+    "createtime": "2026-09-26",
+    "category": "plant",
+    "tag": "orange flowers sunshine"
+  },
+  {
+    "id": "p194",
+    "src": "/images/cat-waiting-for-the-breeze.jpg",
+    "alt": "Cat Waiting for the Breeze",
+    "ratio": 1.0015,
+    "createtime": "2026-11-09",
+    "category": "animal",
+    "tag": "cat window flowers"
+  },
+  {
+    "id": "p195",
+    "src": "/images/ripples-of-a-dream.jpg",
+    "alt": "Ripples of a Dream",
+    "ratio": 1.0034,
+    "createtime": "2026-09-22",
+    "category": "plant",
+    "tag": "lotus water lily pond"
+  },
+  {
+    "id": "p196",
+    "src": "/images/roses-by-the-window.jpg",
+    "alt": "Roses by the Window",
+    "ratio": 0.615,
+    "createtime": "2026-12-01",
+    "category": "plant",
+    "tag": "roses window"
+  },
+  {
+    "id": "p197",
+    "src": "/images/the-train-to-summer.jpg",
+    "alt": "The Train to Summer",
+    "ratio": 1.0174,
+    "createtime": "2026-11-04",
+    "category": "landscape",
+    "tag": "train summer clouds"
+  },
+  {
+    "id": "p198",
+    "src": "/images/whispers-of-autumn.jpg",
+    "alt": "Whispers of Autumn",
+    "ratio": 0.5138,
+    "createtime": "2026-11-01",
+    "category": "landscape",
+    "tag": "autumn trees lake"
+  },
+
 ];
 
 export const galleryItems: GalleryItem[] = rawGalleryItems.map((item) => {
