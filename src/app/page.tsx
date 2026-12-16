@@ -3,58 +3,28 @@
 /* eslint-disable @next/next/no-img-element */
 
 import Link from "next/link";
-import { useState } from "react";
+import { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { readGalleryView, selectGalleryItems, galleryViewQuery } from "./gallery-navigation";
 import StudioShell from "./components/StudioShell";
 import { galleryItems } from "./data";
 
 export default function Home() {
-  const [sortBy, setSortBy] = useState('time');
-  const [selectedCategory, setSelectedCategory] = useState('all');
-  const [sortOrder, setSortOrder] = useState('desc');
-  const [randomSeed, setRandomSeed] = useState<number>(1);
-  const [searchQuery, setSearchQuery] = useState('');
-  
-  const seededRandom = (seed: number) => {
-    // mulberry32 PRNG
-    return () => {
-      let t = (seed += 0x6d2b79f5);
-      t = Math.imul(t ^ (t >>> 15), t | 1);
-      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  };
+  return <Suspense><GalleryHome /></Suspense>;
+}
 
+function GalleryHome() {
+  const params = useSearchParams();
+  const initial = readGalleryView(new URLSearchParams(params.toString()));
+  const [sortBy, setSortBy] = useState(initial.sort === 'random' ? 'random' : 'time');
+  const [selectedCategory, setSelectedCategory] = useState(initial.category);
+  const [sortOrder, setSortOrder] = useState(initial.sort === 'asc' ? 'asc' : 'desc');
+  const [randomSeed, setRandomSeed] = useState(initial.seed);
+  const [searchQuery, setSearchQuery] = useState(initial.query);
   const categories = Array.from(new Set(galleryItems.map(item => item.category).filter(cat => cat !== undefined))).sort();
-
-  const sortedItems = (() => {
-    let items = [...galleryItems];
-    
-    // Filter by search query
-    if (searchQuery.trim()) {
-      const query = searchQuery.toLowerCase();
-      items = items.filter(item => {
-        const tagMatch = item.tag?.toLowerCase().includes(query);
-        const altMatch = item.alt.toLowerCase().includes(query);
-        const categoryMatch = item.category?.toLowerCase().includes(query);
-        return tagMatch || altMatch || categoryMatch;
-      });
-    }
-    
-    if (selectedCategory !== 'all') {
-      items = items.filter(item => item.category === selectedCategory);
-    }
-    if (sortBy === 'time') {
-      return items.sort((a, b) => sortOrder === 'asc' ? new Date(a.createtime).getTime() - new Date(b.createtime).getTime() : new Date(b.createtime).getTime() - new Date(a.createtime).getTime());
-    }
-    const rand = seededRandom(randomSeed);
-    // Fisher–Yates uses a fixed sequence of random draws across JS engines.
-    // A random sort comparator can produce different SSR and client orders.
-    for (let i = items.length - 1; i > 0; i--) {
-      const j = Math.floor(rand() * (i + 1));
-      [items[i], items[j]] = [items[j], items[i]];
-    }
-    return items;
-  })();
+  const view = { category: selectedCategory, query: searchQuery, sort: sortBy === 'random' ? 'random' : sortOrder, seed: randomSeed };
+  const sortedItems = selectGalleryItems(view);
+  const navigationQuery = galleryViewQuery(view);
 
   const resetFilters = () => {
     setSearchQuery('');
@@ -79,7 +49,7 @@ export default function Home() {
           </div>
         </div>
         <div className="gallery-results-line" role="status"><span>{sortedItems.length} {sortedItems.length === 1 ? 'artwork' : 'artworks'}{searchQuery ? ` matching “${searchQuery}”` : selectedCategory !== 'all' ? ` in ${selectedCategory}` : ' to explore'}</span>{(searchQuery || selectedCategory !== 'all') ? <button type="button" onClick={resetFilters}>Clear filters ↺</button> : <span>Take your time. Find a favorite.</span>}</div>
-        {sortedItems.length === 0 ? <div className="gallery-empty"><span aria-hidden="true">✳</span><h3>No little stories here yet.</h3><p>Try another word or explore the whole collection.</p><button type="button" className="studio-button" onClick={resetFilters}>View all work ↗</button></div> : <div className="gallery-masonry">{sortedItems.map(item => <Link className="gallery-card" key={item.id} href={`/gallery/${item.id}`}><figure><div className="gallery-image" style={{ aspectRatio: item.ratio }}><img src={item.thumbSrc ?? item.src} alt={item.alt} loading="lazy" style={{ objectFit: item.objectFit ?? 'cover' }} /><span className="gallery-view" aria-hidden="true">Explore artwork ↗</span></div><figcaption><div><h3>{item.alt}</h3><p>{item.category ?? 'Artwork'}{item.tag ? ` / ${item.tag}` : ''}</p></div><span aria-hidden="true">↗</span></figcaption></figure></Link>)}</div>}
+        {sortedItems.length === 0 ? <div className="gallery-empty"><span aria-hidden="true">✳</span><h3>No little stories here yet.</h3><p>Try another word or explore the whole collection.</p><button type="button" className="studio-button" onClick={resetFilters}>View all work ↗</button></div> : <div className="gallery-masonry">{sortedItems.map(item => <Link className="gallery-card" key={item.id} href={`/gallery/${item.id}${navigationQuery}`}><figure><div className="gallery-image" style={{ aspectRatio: item.ratio }}><img src={item.thumbSrc ?? item.src} alt={item.alt} loading="lazy" style={{ objectFit: item.objectFit ?? 'cover' }} /><span className="gallery-view" aria-hidden="true">Explore artwork ↗</span></div><figcaption><div><h3>{item.alt}</h3><p>{item.category ?? 'Artwork'}{item.tag ? ` / ${item.tag}` : ''}</p></div><span aria-hidden="true">↗</span></figcaption></figure></Link>)}</div>}
 
       </section>
       <section className="gallery-endnote"><span className="studio-eyebrow">FROM A LITTLE IDEA TO SOMETHING SPECIAL</span><h2>Let’s add a little <em>color.</em></h2><Link href="/contact" className="studio-button">Make something together <span aria-hidden="true">↗</span></Link></section>

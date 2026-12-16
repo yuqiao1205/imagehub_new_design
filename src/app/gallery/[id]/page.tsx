@@ -2,21 +2,28 @@
 
 import Link from "next/link";
 import { galleryItems } from "../../data";
+import { readGalleryView, selectGalleryItems, galleryViewQuery } from "../../gallery-navigation";
 import { notFound } from "next/navigation";
 
 interface PageProps {
   params: Promise<{ id: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
-export default async function ImagePage({ params }: PageProps) {
+export default async function ImagePage({ params, searchParams }: PageProps) {
   const { id } = await params;
   const item = galleryItems.find((item) => item.id === id);
-  const currentIndex = galleryItems.findIndex((i) => i.id === id);
-  const prevItem = currentIndex > 0 ? galleryItems[currentIndex - 1] : null;
-  const nextItem =
-    currentIndex >= 0 && currentIndex < galleryItems.length - 1
-      ? galleryItems[currentIndex + 1]
-      : null;
+  const rawParams = await searchParams;
+  const queryParams = new URLSearchParams();
+  for (const [key, value] of Object.entries(rawParams)) {
+    if (typeof value === 'string') queryParams.set(key, value);
+  }
+  const view = readGalleryView(queryParams);
+  const collection = selectGalleryItems(view);
+  const navigationQuery = galleryViewQuery(view);
+  const currentIndex = collection.findIndex(i => i.id === id);
+  const prevItem = currentIndex > 0 ? collection[currentIndex - 1] : null;
+  const nextItem = currentIndex >= 0 ? collection[currentIndex + 1] : null;
 
   if (!item) {
     notFound();
@@ -29,7 +36,7 @@ export default async function ImagePage({ params }: PageProps) {
       <div className="relative mx-auto flex min-h-screen max-w-4xl flex-col px-6 py-10">
         <div className="mb-6 flex flex-wrap items-center gap-3">
           <Link
-            href="/"
+            href={`/${navigationQuery}#gallery`}
             className="inline-flex items-center rounded-full bg-zinc-900 px-4 py-2 text-sm font-medium text-white shadow-sm shadow-zinc-900/10 transition hover:bg-zinc-800"
           >
             ← Back to Gallery
@@ -37,7 +44,7 @@ export default async function ImagePage({ params }: PageProps) {
 
           {prevItem ? (
             <Link
-              href={`/gallery/${prevItem.id}`}
+              href={`/gallery/${prevItem.id}${navigationQuery}`}
               className="inline-flex items-center rounded-full border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-900 shadow-sm shadow-zinc-900/5 transition hover:bg-zinc-50"
               aria-label={`Previous image: ${prevItem.alt}`}
             >
@@ -54,7 +61,7 @@ export default async function ImagePage({ params }: PageProps) {
 
           {nextItem ? (
             <Link
-              href={`/gallery/${nextItem.id}`}
+              href={`/gallery/${nextItem.id}${navigationQuery}`}
               className="inline-flex items-center rounded-full border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-900 shadow-sm shadow-zinc-900/5 transition hover:bg-zinc-50"
               aria-label={`Next image: ${nextItem.alt}`}
             >
