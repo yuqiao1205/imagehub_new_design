@@ -1835,6 +1835,27 @@ const rawGalleryItems: GalleryItem[] = [
     "tag": "autumn trees lake"
   },
 
+  {
+    "id": "p199",
+    "src": "/images/a-hanging-spring.jpg",
+    "alt": "A Hanging Spring",
+    "description": "A basket of delicate flowers hangs from a vintage iron bracket, bringing a touch of springtime romance to everyday life.",
+    "ratio": 0.9453,
+    "createtime": "2026-12-17",
+    "category": "plant",
+    "tag": "hanging basket flowers spring"
+  },
+  {
+    "id": "p200",
+    "src": "/images/a-lucky-new-year.jpg",
+    "alt": "A Lucky New Year",
+    "description": "May four-leaf clovers bring good luck and little white flowers fill 2027 with hope, happiness, and new beginnings.",
+    "ratio": 1.0788,
+    "createtime": "2026-12-17",
+    "category": "plant",
+    "tag": "clover flowers new year 2027"
+  },
+
 ];
 
 export const galleryItems: GalleryItem[] = rawGalleryItems.map((item) => {
