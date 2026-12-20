@@ -29,7 +29,7 @@ body {
 .studio-page { background: #f8f6ef; color: #283e34; min-height: 100vh; font-family: var(--font-geist-sans), sans-serif; padding: 0 clamp(24px, 6vw, 96px); }
 .studio-header { max-width: 1280px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 112px; border-bottom: 1px solid #d9ddd1; }
 .studio-brand { display: flex; align-items: center; gap: 12px; font-family: Georgia, serif; font-size: 27px; line-height: 1.1; }
-.studio-mark { color: #ad613e; font-size: 48px; }
+.studio-mark { width: 43px; height: 48px; flex-shrink: 0; }
 .studio-brand-sub { display: block; font: 8px var(--font-geist-sans), sans-serif; letter-spacing: .19em; margin-top: 7px; }
 .studio-nav { display: flex; gap: clamp(18px, 3vw, 40px); font-size: 13px; }
 .studio-nav a { padding: 10px 0; border-bottom: 1px solid transparent; }
@@ -78,7 +78,7 @@ body {
 @media (max-width: 760px) {
   .studio-header { min-height: 94px; gap: 16px; }
   .studio-brand { font-size: 23px; gap: 7px; }
-  .studio-mark { font-size: 34px; }
+  .studio-mark { width: 31px; height: 37px; }
   .studio-brand-sub { font-size: 6px; letter-spacing: .1em; }
   .studio-nav { gap: 16px; font-size: 12px; }
   .studio-about-hero, .studio-contact-hero { grid-template-columns: 1fr; padding: 44px 0 54px; gap: 48px; }
@@ -96,7 +96,7 @@ body {
 .gallery-intro { display: grid; grid-template-columns: 1.5fr 1fr; align-items: end; gap: 60px; padding: 66px 0 60px; }
 .gallery-intro h1 { margin-bottom: 0; }
 .gallery-intro-note { max-width: 310px; justify-self: end; padding-bottom: 6px; }
-.gallery-flower { display: block; font-size: 54px; color: #b16c4e; line-height: 1; margin-bottom: 22px; }
+.gallery-flower { display: block; width: 48px; height: 54px; margin-bottom: 22px; }
 .gallery-intro-note p { font-size: 14px; line-height: 1.9; color: #737867; }
 .gallery-intro-note a { display: inline-flex; gap: 28px; margin-top: 20px; font-size: 12px; border-bottom: 1px solid #b5b8a7; padding-bottom: 7px; }
 .gallery-collection { border-top: 1px solid #d9ddd1; padding-top: 35px; scroll-margin-top: 24px; }
@@ -133,7 +133,7 @@ body {
 .gallery-load button:hover { background: #ecece1; }
 .gallery-load button:disabled { cursor: wait; }
 .gallery-empty { text-align: center; padding: 70px 20px; }
-.gallery-empty > span { font-size: 40px; color: #ad613e; }
+.gallery-empty-mark { width: 44px; height: 50px; margin: 0 auto; }
 .gallery-empty h3 { font: 30px Georgia, serif; margin: 20px 0 12px; }
 .gallery-empty p { color: #7b806e; font-size: 13px; }
 .gallery-endnote { padding: 52px 24px; margin-bottom: 50px; text-align: center; background: #eeeee3; }
@@ -184,7 +184,7 @@ body {
 .artwork-information > .studio-eyebrow { text-transform: uppercase; }
 .studio-page .artwork-information h1 { font-size: clamp(36px, 3.8vw, 57px); line-height: 1.1; letter-spacing: -.045em; margin: 18px 0 22px; overflow-wrap: anywhere; }
 .artwork-byline { display: flex; align-items: center; gap: 7px; font-size: 11px; color: #7a806e; }
-.artwork-artist-mark { color: #b27657; font-size: 23px; margin-right: 3px; }
+.artwork-artist-mark { width: 24px; height: 28px; flex-shrink: 0; margin-right: 3px; }
 .artwork-byline a { color: #344d3b; border-bottom: 1px solid #c2c7b5; }
 .artwork-story { margin-top: 32px; padding-top: 28px; border-top: 1px solid #d9ddd1; }
 .artwork-story p { margin-top: 12px; font-size: 14px; line-height: 1.95; color: #6d7567; }

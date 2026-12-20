@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import Link from "next/link";
+import BotanicalMark from "./components/BotanicalMark";
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { readGalleryView, selectGalleryItems, galleryViewQuery } from "./gallery-navigation";
@@ -35,7 +36,7 @@ function GalleryHome() {
     <StudioShell active="gallery">
       <section className="gallery-intro">
         <div><p className="studio-eyebrow">A LIVING COLLECTION / BY LAUREN</p><h1>Little stories.<br /><em>In living color.</em></h1></div>
-        <div className="gallery-intro-note"><span className="gallery-flower" aria-hidden="true">✳</span><p>Hand-drawn worlds, playful details, and a little everyday wonder. A collection that keeps on growing.</p><Link href="/about">Meet the artist <span aria-hidden="true">↗</span></Link></div>
+        <div className="gallery-intro-note"><BotanicalMark className="gallery-flower" /><p>Hand-drawn worlds, playful details, and a little everyday wonder. A collection that keeps on growing.</p><Link href="/about">Meet the artist <span aria-hidden="true">↗</span></Link></div>
       </section>
       <section id="gallery" aria-labelledby="gallery-heading" className="gallery-collection">
         <div className="gallery-heading-row"><div><span className="studio-eyebrow">THE GALLERY</span><h2 id="gallery-heading">A world to wander.</h2></div><span className="gallery-total">{galleryItems.length} little stories & counting</span></div>
@@ -49,7 +50,7 @@ function GalleryHome() {
           </div>
         </div>
         <div className="gallery-results-line" role="status"><span>{sortedItems.length} {sortedItems.length === 1 ? 'artwork' : 'artworks'}{searchQuery ? ` matching “${searchQuery}”` : selectedCategory !== 'all' ? ` in ${selectedCategory}` : ' to explore'}</span>{(searchQuery || selectedCategory !== 'all') ? <button type="button" onClick={resetFilters}>Clear filters ↺</button> : <span>Take your time. Find a favorite.</span>}</div>
-        {sortedItems.length === 0 ? <div className="gallery-empty"><span aria-hidden="true">✳</span><h3>No little stories here yet.</h3><p>Try another word or explore the whole collection.</p><button type="button" className="studio-button" onClick={resetFilters}>View all work ↗</button></div> : <div className="gallery-masonry">{sortedItems.map(item => <Link className="gallery-card" key={item.id} href={`/gallery/${item.id}${navigationQuery}`}><figure><div className="gallery-image" style={{ aspectRatio: item.ratio }}><img src={item.thumbSrc ?? item.src} alt={item.alt} loading="lazy" style={{ objectFit: item.objectFit ?? 'cover' }} /><span className="gallery-view" aria-hidden="true">Explore artwork ↗</span></div><figcaption><div><h3>{item.alt}</h3><p>{item.category ?? 'Artwork'}{item.tag ? ` / ${item.tag}` : ''}</p></div><span aria-hidden="true">↗</span></figcaption></figure></Link>)}</div>}
+        {sortedItems.length === 0 ? <div className="gallery-empty"><BotanicalMark className="gallery-empty-mark" /><h3>No little stories here yet.</h3><p>Try another word or explore the whole collection.</p><button type="button" className="studio-button" onClick={resetFilters}>View all work ↗</button></div> : <div className="gallery-masonry">{sortedItems.map(item => <Link className="gallery-card" key={item.id} href={`/gallery/${item.id}${navigationQuery}`}><figure><div className="gallery-image" style={{ aspectRatio: item.ratio }}><img src={item.thumbSrc ?? item.src} alt={item.alt} loading="lazy" style={{ objectFit: item.objectFit ?? 'cover' }} /><span className="gallery-view" aria-hidden="true">Explore artwork ↗</span></div><figcaption><div><h3>{item.alt}</h3><p>{item.category ?? 'Artwork'}{item.tag ? ` / ${item.tag}` : ''}</p></div><span aria-hidden="true">↗</span></figcaption></figure></Link>)}</div>}
 
       </section>
       <section className="gallery-endnote"><span className="studio-eyebrow">FROM A LITTLE IDEA TO SOMETHING SPECIAL</span><h2>Let’s add a little <em>color.</em></h2><Link href="/contact" className="studio-button">Make something together <span aria-hidden="true">↗</span></Link></section>

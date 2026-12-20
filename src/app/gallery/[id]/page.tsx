@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import Link from "next/link";
+import BotanicalMark from "../../components/BotanicalMark";
 import FullImageViewer from "../../components/FullImageViewer";
 import StudioShell from "../../components/StudioShell";
 import { galleryItems } from "../../data";
@@ -53,7 +54,7 @@ export default async function ImagePage({ params, searchParams }: PageProps) {
         <div className="artwork-information">
           <p className="studio-eyebrow">A LITTLE STORY / {item.category ?? 'ARTWORK'}</p>
           <h1>{item.alt}</h1>
-          <p className="artwork-byline"><span className="artwork-artist-mark" aria-hidden="true">✳</span> An artwork by <Link href="/about">Lauren</Link></p>
+          <p className="artwork-byline"><BotanicalMark className="artwork-artist-mark" /> An artwork by <Link href="/about">Lauren</Link></p>
           {item.description && <div className="artwork-story"><span className="studio-eyebrow">BEHIND THE PIECE</span><p>{item.description}</p></div>}
           <dl className="artwork-facts"><div><dt>Created</dt><dd><time dateTime={`${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`}>{displayDate}</time></dd></div>{item.category && <div><dt>Collection</dt><dd><Link href={`/?category=${encodeURIComponent(item.category)}&sort=desc#gallery`}>{item.category} ↗</Link></dd></div>}<div><dt>Artwork No.</dt><dd>{item.id.slice(1).padStart(3, '0')}</dd></div></dl>
           <div className="artwork-inquiry"><p>A little inspiration for your space?</p><Link href={`/contact`} className="studio-button">Let’s Talk About Art <span aria-hidden="true">↗</span></Link></div>
