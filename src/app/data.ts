@@ -1856,6 +1856,27 @@ const rawGalleryItems: GalleryItem[] = [
     "tag": "clover flowers new year 2027"
   },
 
+  {
+    "id": "p201",
+    "src": "/images/midnight-swans.jpg",
+    "alt": "Midnight Swans",
+    "description": "Two black swans glide across green water, framed by trailing willow branches.",
+    "ratio": 0.9927,
+    "createtime": "2026-12-19",
+    "category": "animal",
+    "tag": "swans lake willow"
+  },
+  {
+    "id": "p202",
+    "src": "/images/santatangled-up-in-lighs.jpg",
+    "alt": "Santa Tangled Up In Lights",
+    "description": "Santa tumbles headfirst into a chimney beside colorful Christmas lights and sparkling hanging ornaments.",
+    "ratio": 0.5109,
+    "createtime": "2026-12-19",
+    "category": "figure",
+    "tag": "santa christmas lights ornaments"
+  },
+
 ];
 
 export const galleryItems: GalleryItem[] = rawGalleryItems.map((item) => {
