@@ -46,7 +46,17 @@ function GalleryHome() {
           </div>
           <div className="gallery-search-sort">
             <div className="gallery-search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><input aria-label="Search artworks" placeholder="Find a little wonder…" value={searchQuery} onChange={e => { setSearchQuery(e.target.value); }} />{searchQuery && <button type="button" aria-label="Clear search" onClick={() => { setSearchQuery(''); }}>×</button>}</div>
-            <label className="gallery-sort"><span>Sort</span><select aria-label="Sort artworks" value={sortBy === 'random' ? 'random' : sortOrder} onChange={e => { const value = e.target.value; setSortBy(value === 'random' ? 'random' : 'time'); setSortOrder(value === 'random' ? 'asc' : value); if (value === 'random') setRandomSeed(Date.now()); }}><option value="random">A little surprise</option><option value="desc">Newest first</option><option value="asc">Oldest first</option></select></label>
+            <label className="gallery-sort-dropdown">
+              <span className="gallery-sort-label">Sort by</span>
+              <span className="gallery-sort-field">
+                <select aria-label="Sort artworks" value={sortBy === 'random' ? 'random' : sortOrder} onChange={e => { const value = e.target.value; setSortBy(value === 'random' ? 'random' : 'time'); setSortOrder(value === 'asc' ? 'asc' : 'desc'); if (value === 'random') setRandomSeed(Date.now()); }}>
+                  <option value="desc">Newest First</option>
+                  <option value="asc">Oldest First</option>
+                  <option value="random">Surprise Me</option>
+                </select>
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="m7 10 5 5 5-5" /></svg>
+              </span>
+            </label>
           </div>
         </div>
         <div className="gallery-results-line" role="status"><span>{sortedItems.length} {sortedItems.length === 1 ? 'artwork' : 'artworks'}{searchQuery ? ` matching “${searchQuery}”` : selectedCategory !== 'all' ? ` in ${selectedCategory}` : ' to explore'}</span>{(searchQuery || selectedCategory !== 'all') ? <button type="button" onClick={resetFilters}>Clear filters ↺</button> : <span>Take your time. Find a favorite.</span>}</div>
