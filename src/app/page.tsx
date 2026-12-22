@@ -22,7 +22,8 @@ function GalleryHome() {
   const [sortOrder, setSortOrder] = useState(initial.sort === 'asc' ? 'asc' : 'desc');
   const [randomSeed, setRandomSeed] = useState(initial.seed);
   const [searchQuery, setSearchQuery] = useState(initial.query);
-  const categories = Array.from(new Set(galleryItems.map(item => item.category).filter(cat => cat !== undefined))).sort();
+
+  const categories = Array.from(new Set(galleryItems.map(item => item.category).filter((category): category is string => !!category))).sort();
   const view = { category: selectedCategory, query: searchQuery, sort: sortBy === 'random' ? 'random' : sortOrder, seed: randomSeed };
   const sortedItems = selectGalleryItems(view);
   const navigationQuery = galleryViewQuery(view);
@@ -33,7 +34,7 @@ function GalleryHome() {
   };
 
   return (
-    <StudioShell active="gallery">
+    <StudioShell active="gallery" galleryControls={{ category: selectedCategory, query: searchQuery, onCategory: setSelectedCategory, onSearch: setSearchQuery, onReset: () => { resetFilters(); setSortBy('time'); setSortOrder('desc'); } }}>
       <section className="gallery-intro">
         <div><p className="studio-eyebrow">A LIVING COLLECTION / BY LAUREN</p><h1>Little stories.<br /><em>In living color.</em></h1></div>
         <div className="gallery-intro-note"><BotanicalMark className="gallery-flower" /><p>Hand-drawn worlds, playful details, and a little everyday wonder. A collection that keeps on growing.</p><Link href="/about">Meet the artist <span aria-hidden="true">↗</span></Link></div>
@@ -42,10 +43,13 @@ function GalleryHome() {
         <div className="gallery-heading-row"><div><span className="studio-eyebrow">THE GALLERY</span><h2 id="gallery-heading">A world to wander.</h2></div><span className="gallery-total">{galleryItems.length} little stories & counting</span></div>
         <div className="gallery-tools">
           <div className="gallery-categories" role="group" aria-label="Filter by category">
-            {['all', ...categories].map(category => <button key={category} type="button" aria-pressed={selectedCategory === category} onClick={() => { setSelectedCategory(category); }}>{category === 'all' ? 'All work' : category.charAt(0).toUpperCase() + category.slice(1)}</button>)}
+            {['all', ...categories].map(category => <button key={category} type="button" aria-pressed={selectedCategory === category} onClick={() => setSelectedCategory(category)}>{category === 'all' ? 'All Work' : category.charAt(0).toUpperCase() + category.slice(1)}</button>)}
           </div>
+
+
           <div className="gallery-search-sort">
-            <div className="gallery-search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><input aria-label="Search artworks" placeholder="Find a little wonder…" value={searchQuery} onChange={e => { setSearchQuery(e.target.value); }} />{searchQuery && <button type="button" aria-label="Clear search" onClick={() => { setSearchQuery(''); }}>×</button>}</div>
+            <div className="gallery-search gallery-desktop-search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><input type="search" aria-label="Search artworks" placeholder="Find a little wonder…" value={searchQuery} onChange={event => setSearchQuery(event.target.value)} />{searchQuery && <button type="button" aria-label="Clear search" onClick={() => setSearchQuery('')}>×</button>}</div>
+
             <label className="gallery-sort-dropdown">
               <span className="gallery-sort-label">Sort by</span>
               <span className="gallery-sort-field">

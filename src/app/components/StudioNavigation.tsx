@@ -2,21 +2,56 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
+import BotanicalMark from "./BotanicalMark";
+import { galleryItems } from "../data";
 
+export type GalleryControls = { category: string; query: string; onCategory: (value: string) => void; onSearch: (value: string) => void; onReset: () => void };
 type ActivePage = "gallery" | "about" | "contact";
-const links = [{ id: "gallery", href: "/", label: "Gallery" }, { id: "about", href: "/about", label: "About" }, { id: "contact", href: "/contact", label: "Contact" }];
+const links = [{ id: "gallery", href: "/?sort=desc#gallery", label: "Gallery" }, { id: "about", href: "/about", label: "About" }, { id: "contact", href: "/contact", label: "Contact" }];
+const categories = ['all', ...Array.from(new Set(galleryItems.map(item => item.category).filter((value): value is string => !!value))).sort()];
 
-export default function StudioNavigation({ active }: { active: ActivePage }) {
+export default function StudioNavigation({ active, controls }: { active: ActivePage; controls?: GalleryControls }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const previousOverflow = useRef("");
   const [open, setOpen] = useState(false);
-  const toggle = useRef<HTMLButtonElement>(null);
+  const [categoryLevel, setCategoryLevel] = useState(false);
+  const categoryBack = useRef<HTMLButtonElement>(null);
+  const categoryTrigger = useRef<HTMLButtonElement>(null);
+  const [draft, setDraft] = useState("");
+  const close = () => dialog.current?.close();
+  const show = () => {
+    if (!dialog.current || dialog.current.open) return;
+    setCategoryLevel(false);
+    setDraft(controls?.query ?? '');
+    previousOverflow.current = document.body.style.overflow;
+    dialog.current.showModal();
+    document.body.style.overflow = 'hidden';
+    setOpen(true);
+  };
   return (
-    <div className="studio-navigation" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }} onKeyDown={event => { if (event.key === "Escape" && open) { setOpen(false); toggle.current?.focus(); } }}>
-      <button ref={toggle} type="button" className="studio-menu-toggle" aria-expanded={open} aria-controls="studio-main-navigation" aria-label={open ? "Close navigation menu" : "Open navigation menu"} onClick={() => setOpen(!open)}>
-        <span>{open ? "Close" : "Menu"}</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d={open ? "M6 6l12 12M18 6 6 18" : "M4 6h16M4 12h16M4 18h16"} /></svg>
-      </button>
-      <nav id="studio-main-navigation" aria-label="Main navigation" className={`studio-nav${open ? " studio-nav-open" : ""}`}>
-        {links.map(link => <Link key={link.id} href={link.href} aria-current={active === link.id ? "page" : undefined} onClick={() => setOpen(false)}>{link.label}<span className="studio-mobile-arrow" aria-hidden="true">↗</span></Link>)}
-      </nav>
+    <div className="studio-navigation">
+      <nav aria-label="Main navigation" className="studio-nav studio-desktop-nav">{links.map(link => <Link key={link.id} href={link.href} aria-current={active === link.id ? 'page' : undefined} onClick={() => { if (link.id === 'gallery') controls?.onReset(); }}>{link.label}</Link>)}</nav>
+      <button type="button" className="studio-menu-toggle" aria-expanded={open} aria-controls="studio-menu-drawer" aria-haspopup="dialog" aria-label="Open navigation menu" onClick={show}><span>Menu</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M4 6h16M4 12h16M4 18h16" /></svg></button>
+      <dialog id="studio-menu-drawer" ref={dialog} className="category-drawer studio-menu-drawer" aria-labelledby="studio-menu-title" onClose={() => { document.body.style.overflow = previousOverflow.current; setOpen(false); }} onClick={event => { if (event.target === event.currentTarget) { const bounds = event.currentTarget.getBoundingClientRect(); if (event.clientX > bounds.right || event.clientX < bounds.left) close(); } }}>
+        <header className="category-drawer-header"><BotanicalMark className="category-drawer-mark" /><h2 id="studio-menu-title">Explore Lauren’s</h2><button type="button" autoFocus aria-label="Close navigation menu" onClick={close}>✕ <span>Close</span></button></header>
+        <div hidden={categoryLevel}>
+        <nav className="studio-drawer-links" aria-label="Drawer navigation">{links.map(link => <Link key={link.id} href={link.href} aria-current={active === link.id ? 'page' : undefined} onClick={() => { if (link.id === 'gallery') controls?.onReset(); close(); }}>{link.label}<span aria-hidden="true">↗</span></Link>)}</nav>
+        <form className="studio-drawer-search" action="/" method="get" onSubmit={event => { if (controls) { event.preventDefault(); controls.onSearch(draft); close(); } }}><label htmlFor="drawer-artwork-search" className="studio-eyebrow">FIND AN ARTWORK</label><div><input id="drawer-artwork-search" name="q" type="search" placeholder="Cats, flowers, little wonders…" value={draft} onChange={event => setDraft(event.target.value)} /><button type="submit" aria-label="Search artworks">→</button></div><input type="hidden" name="category" value={controls?.category ?? 'all'} /><input type="hidden" name="sort" value="desc" /></form>
+        <button ref={categoryTrigger} type="button" className="studio-category-level-trigger" aria-controls="drawer-category-level" onClick={() => { setCategoryLevel(true); requestAnimationFrame(() => categoryBack.current?.focus()); }}><span>Browse by Category</span><span aria-hidden="true">→</span></button>
+        </div>
+        <section id="drawer-category-level" hidden={!categoryLevel} aria-labelledby="drawer-category-heading">
+        <button ref={categoryBack} type="button" className="studio-category-back" onClick={() => { setCategoryLevel(false); requestAnimationFrame(() => categoryTrigger.current?.focus()); }}>← Back to Menu</button>
+        <h3 id="drawer-category-heading" className="studio-category-heading">Browse by Category</h3>
+        <p className="studio-category-intro">Choose a collection to explore.</p>
+        <div className="category-drawer-options" role="group" aria-label="Choose artwork category">{categories.map(name => {
+          const label = name === 'all' ? 'All Work' : name.charAt(0).toUpperCase() + name.slice(1);
+          const count = name === 'all' ? galleryItems.length : galleryItems.filter(item => item.category === name).length;
+          const content = <><span>{label}</span><span className="category-drawer-count">{count}</span><span aria-hidden="true">{controls?.category === name ? '✓' : '→'}</span></>;
+          return controls ? <button key={name} type="button" aria-pressed={controls.category === name} onClick={() => { controls.onCategory(name); close(); }}>{content}</button> : <Link key={name} href={`/?category=${name}&sort=desc#gallery`} onClick={close}>{content}</Link>;
+        })}</div>
+        </section>
+        <p className="category-drawer-note">A little color. A world of possibilities.</p>
+      </dialog>
     </div>
   );
 }
