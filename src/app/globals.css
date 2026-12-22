@@ -507,3 +507,11 @@ body {
   .studio-header:has(.studio-header-sort) .studio-brand-sub { font-size: 4.5px; }
   .studio-header:has(.studio-header-sort) .studio-menu-toggle, .studio-header:has(.studio-header-sort) .studio-search-toggle { width: 36px; }
 }
+
+.studio-category-level-trigger { margin-top: 22px; min-height: 100px; padding: 18px 14px; gap: 12px; border: 1px solid #304a3b; border-radius: 10px; background: #304a3b; color: #fffdf6; box-shadow: 0 5px 14px #283e341a; text-align: left; }
+.studio-category-level-trigger:hover { background: #405e49; }
+.studio-category-card-icon { display: flex; flex-shrink: 0; color: #d5dfbd; }
+.studio-category-card-copy { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.studio-category-card-copy strong { font-size: 17px; font-weight: 600; line-height: 1.3; }
+.studio-category-card-copy > span { font-size: 11px; line-height: 1.6; color: #d7dfca; }
+.studio-category-card-arrow { font-size: 24px; flex-shrink: 0; }
