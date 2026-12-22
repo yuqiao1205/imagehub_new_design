@@ -17,10 +17,14 @@ export default function StudioNavigation({ active, controls }: { active: ActiveP
   const [categoryLevel, setCategoryLevel] = useState(false);
   const categoryBack = useRef<HTMLButtonElement>(null);
   const categoryTrigger = useRef<HTMLButtonElement>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const searchInput = useRef<HTMLInputElement>(null);
+  const searchToggle = useRef<HTMLButtonElement>(null);
   const [draft, setDraft] = useState("");
   const close = () => dialog.current?.close();
   const show = () => {
     if (!dialog.current || dialog.current.open) return;
+    setSearchOpen(false);
     setCategoryLevel(false);
     setDraft(controls?.query ?? '');
     previousOverflow.current = document.body.style.overflow;
@@ -32,6 +36,12 @@ export default function StudioNavigation({ active, controls }: { active: ActiveP
     <div className="studio-navigation">
       <nav aria-label="Main navigation" className="studio-nav studio-desktop-nav">{links.map(link => <Link key={link.id} href={link.href} aria-current={active === link.id ? 'page' : undefined} onClick={() => { if (link.id === 'gallery') controls?.onReset(); }}>{link.label}</Link>)}</nav>
       <button type="button" className="studio-menu-toggle" aria-expanded={open} aria-controls="studio-menu-drawer" aria-haspopup="dialog" aria-label="Open navigation menu" onClick={show}><span>Menu</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M4 6h16M4 12h16M4 18h16" /></svg></button>
+      <button ref={searchToggle} type="button" className="studio-search-toggle" aria-label={searchOpen ? "Close search" : "Open search"} aria-expanded={searchOpen} aria-controls="studio-header-search" onClick={() => { setSearchOpen(!searchOpen); if (!searchOpen) { setDraft(controls?.query ?? ''); requestAnimationFrame(() => searchInput.current?.focus()); } }}><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg></button>
+      <form id="studio-header-search" className="studio-header-search" hidden={!searchOpen} action="/" method="get" onKeyDown={event => { if (event.key === 'Escape') { setSearchOpen(false); searchToggle.current?.focus(); } }} onSubmit={event => { if (controls) { event.preventDefault(); controls.onSearch(draft); setSearchOpen(false); searchToggle.current?.focus(); document.getElementById('gallery')?.scrollIntoView({ block: 'start' }); } }}>
+        <label htmlFor="header-artwork-search" className="studio-eyebrow">SEARCH THE GALLERY</label>
+        <div><input ref={searchInput} id="header-artwork-search" name="q" type="search" placeholder="Find a little wonder…" value={draft} onChange={event => setDraft(event.target.value)} /><button type="submit">Search</button><button type="button" aria-label="Close search bar" onClick={() => { setSearchOpen(false); searchToggle.current?.focus(); }}>✕</button></div>
+        <input type="hidden" name="category" value={controls?.category ?? 'all'} /><input type="hidden" name="sort" value="desc" />
+      </form>
       <dialog id="studio-menu-drawer" ref={dialog} className="category-drawer studio-menu-drawer" aria-labelledby="studio-menu-title" onClose={() => { document.body.style.overflow = previousOverflow.current; setOpen(false); }} onClick={event => { if (event.target === event.currentTarget) { const bounds = event.currentTarget.getBoundingClientRect(); if (event.clientX > bounds.right || event.clientX < bounds.left) close(); } }}>
         <header className="category-drawer-header"><BotanicalMark className="category-drawer-mark" /><h2 id="studio-menu-title">Explore Lauren’s</h2><button type="button" autoFocus aria-label="Close navigation menu" onClick={close}>✕ <span>Close</span></button></header>
         <div hidden={categoryLevel}>

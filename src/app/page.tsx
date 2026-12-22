@@ -40,17 +40,7 @@ function GalleryHome() {
         <div className="gallery-intro-note"><BotanicalMark className="gallery-flower" /><p>Hand-drawn worlds, playful details, and a little everyday wonder. A collection that keeps on growing.</p><Link href="/about">Meet the artist <span aria-hidden="true">↗</span></Link></div>
       </section>
       <section id="gallery" aria-labelledby="gallery-heading" className="gallery-collection">
-        <div className="gallery-heading-row"><div><span className="studio-eyebrow">THE GALLERY</span><h2 id="gallery-heading">A world to wander.</h2></div><span className="gallery-total">{galleryItems.length} little stories & counting</span></div>
-        <div className="gallery-tools">
-          <div className="gallery-categories" role="group" aria-label="Filter by category">
-            {['all', ...categories].map(category => <button key={category} type="button" aria-pressed={selectedCategory === category} onClick={() => setSelectedCategory(category)}>{category === 'all' ? 'All Work' : category.charAt(0).toUpperCase() + category.slice(1)}</button>)}
-          </div>
-
-
-          <div className="gallery-search-sort">
-            <div className="gallery-search gallery-desktop-search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><input type="search" aria-label="Search artworks" placeholder="Find a little wonder…" value={searchQuery} onChange={event => setSearchQuery(event.target.value)} />{searchQuery && <button type="button" aria-label="Clear search" onClick={() => setSearchQuery('')}>×</button>}</div>
-
-            <label className="gallery-sort-dropdown">
+        <div className="gallery-heading-row"><div><span className="studio-eyebrow">THE GALLERY</span><h2 id="gallery-heading">A world to wander.</h2></div><div className="gallery-heading-actions">            <label className="gallery-sort-dropdown">
               <span className="gallery-sort-label">Sort by</span>
               <span className="gallery-sort-field">
                 <select aria-label="Sort artworks" value={sortBy === 'random' ? 'random' : sortOrder} onChange={e => { const value = e.target.value; setSortBy(value === 'random' ? 'random' : 'time'); setSortOrder(value === 'asc' ? 'asc' : 'desc'); if (value === 'random') setRandomSeed(Date.now()); }}>
@@ -60,7 +50,17 @@ function GalleryHome() {
                 </select>
                 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="m7 10 5 5 5-5" /></svg>
               </span>
-            </label>
+            </label><span className="gallery-total">{galleryItems.length} little stories & counting</span></div></div>
+        <div className="gallery-tools">
+          <div className="gallery-categories" role="group" aria-label="Filter by category">
+            {['all', ...categories].map(category => <button key={category} type="button" aria-pressed={selectedCategory === category} onClick={() => setSelectedCategory(category)}>{category === 'all' ? 'All Work' : category.charAt(0).toUpperCase() + category.slice(1)}</button>)}
+          </div>
+
+
+          <div className="gallery-search-sort">
+            <div className="gallery-search gallery-desktop-search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><input type="search" aria-label="Search artworks" placeholder="Find a little wonder…" value={searchQuery} onChange={event => setSearchQuery(event.target.value)} />{searchQuery && <button type="button" aria-label="Clear search" onClick={() => setSearchQuery('')}>×</button>}</div>
+
+
           </div>
         </div>
         <div className="gallery-results-line" role="status"><span>{sortedItems.length} {sortedItems.length === 1 ? 'artwork' : 'artworks'}{searchQuery ? ` matching “${searchQuery}”` : selectedCategory !== 'all' ? ` in ${selectedCategory}` : ' to explore'}</span>{(searchQuery || selectedCategory !== 'all') ? <button type="button" onClick={resetFilters}>Clear filters ↺</button> : <span>Take your time. Find a favorite.</span>}</div>
